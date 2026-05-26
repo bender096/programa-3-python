@@ -1,0 +1,50 @@
+# Estudiante Alejandro Ordoñez
+# FASE 5 - FUNDAMENTOS DE PROGRAMACIÓN
+# Problema 2 - Menú Restaurante
+# Grupo 213022A_2201
+
+# Matriz de productos
+menu = [
+    ["Hamburguesa", "Comida Rapida", 30000],
+    ["Pizza", "Comida Rapida", 40000],
+    ["Ensalada", "Saludable", 18000],
+    ["Pasta", "Italiana", 35000],
+    ["Perro Caliente", "Comida Rapida", 20000],
+    ["Lasaña", "Italiana", 45000]
+]
+
+# Variables para promoción
+categoria_objetivo = "Comida Rapida"
+umbral_precio = 25000
+
+# Función para calcular precio final
+def calcular_precio_final(categoria, precio):
+    
+    if categoria == categoria_objetivo and precio > umbral_precio:
+        descuento = precio * 0.15
+        precio_final = precio - descuento
+    else:
+        precio_final = precio
+        
+    return precio_final
+
+
+# Mostrar resultados
+print("===== PROMOCIONES DEL MENÚ =====")
+
+for producto in menu:
+    
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+    
+    precio_final = calcular_precio_final(categoria, precio_base)
+    
+    print("--------------------------------")
+    print("Producto:", nombre)
+    print("Categoría:", categoria)
+    print("Precio Base: $", precio_base)
+    print("Precio Final: $", precio_final)
+
+print("--------------------------------")
+print("Fin del programa")
